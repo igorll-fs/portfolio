@@ -1,4 +1,6 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import HeroVenom from './HeroVenom'
 import { useLanguage } from '../i18n/context'
 
 const fadeUp = {
@@ -12,9 +14,12 @@ const fadeUp = {
 
 export default function Hero() {
   const { t } = useLanguage()
+  const heroRef = useRef(null)
+  const titleRef = useRef(null)
+  const reducedMotion = useReducedMotion()
 
   return (
-    <section className="hero">
+    <section ref={heroRef} className="hero">
       <div className="hero__bg-image" />
       <div className="hero__gradient" />
 
@@ -26,6 +31,7 @@ export default function Hero() {
 
       <div className="hero__grid" />
       <div className="hero__noise" />
+      <HeroVenom heroRef={heroRef} titleRef={titleRef} />
 
       <div className="hero__content">
         <motion.p
@@ -39,9 +45,10 @@ export default function Hero() {
         </motion.p>
 
         <motion.h1
+          ref={titleRef}
           className="hero__name"
           variants={fadeUp}
-          initial="hidden"
+          initial={reducedMotion ? false : "hidden"}
           animate="visible"
           custom={0.2}
         >

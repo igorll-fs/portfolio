@@ -54,7 +54,8 @@ export default function SiteParticles({ siteRef }) {
       if (!width || !height) return
 
       // The dust is decorative. Bound its backing store independently of the viewport.
-      const scale = Math.min(window.devicePixelRatio || 1, Math.sqrt(520000 / (width * height)))
+      const pixelBudget = width < 600 ? 180000 : 520000
+      const scale = Math.min(window.devicePixelRatio || 1, Math.sqrt(pixelBudget / (width * height)))
       const pixelWidth = Math.max(1, Math.round(width * scale))
       const pixelHeight = Math.max(1, Math.round(height * scale))
       if (canvas.width !== pixelWidth) canvas.width = pixelWidth
@@ -69,7 +70,7 @@ export default function SiteParticles({ siteRef }) {
       }
 
       particles = colors.map(() => [])
-      const count = Math.min(3600, Math.round(width * height / 125))
+      const count = Math.min(width < 600 ? 1400 : 2700, Math.round(width * height / 125))
       const radiusX = Math.min(width * 0.49, 640)
       const radiusY = height * 0.55
 

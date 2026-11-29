@@ -462,25 +462,16 @@ export default function ChatWidget() {
       </AnimatePresence>
 
       {/* Floating button */}
-      <motion.button
+      <button
+        type="button"
         className="chat-fab"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={t.chat.inviteBtn}
+        onClick={() => setIsOpen(open => !open)}
+        aria-label={isOpen ? t.chat.closeBtn : t.chat.inviteBtn}
         aria-expanded={isOpen}
       >
         <PlasmaRing />
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>
-              <X size={24} />
-            </motion.div>
-          ) : (
-            <motion.div key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} style={{ position: 'relative' }}>
-              <Sparkles size={24} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.button>
+        {isOpen && <X size={20} className="chat-fab__close" aria-hidden="true" />}
+      </button>
 
       {/* Chat window */}
       <AnimatePresence>

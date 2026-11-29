@@ -17,6 +17,9 @@ export default function HeroParticles({ heroRef }) {
     let height = 0
     let particles = []
     let frame = 0
+    let previous = 0
+    let elapsed = 0
+    let visible = false
 
     function draw() {
       ctx.clearRect(0, 0, width, height)
@@ -24,11 +27,14 @@ export default function HeroParticles({ heroRef }) {
         ctx.fillStyle = colors[index]
         ctx.beginPath()
         for (const { x, y, size } of group) {
-          const dx = x - pointer.x
-          const dy = y - pointer.y
-          const distance = Math.hypot(dx, dy)
-          const push = pointer.active ? Math.max(0, 1 - distance / 100) * 0.48 : 0
-          ctx.rect(x + dx * push, y + dy * push, size, size)
+          const driftX = elapsed ? Math.sin(elapsed * 0.0012 + y / 95 + index) * 19 : 0
+          const driftY = elapsed ? Math.sin(elapsed * 0.0015 + x / 120 + index) * 12 : 0
+          const px = x + driftX
+          const py = y + driftY
+          const dx = px - pointer.x
+          const dy = py - pointer.y
+          const push = pointer.active ? Math.max(0, 1 - Math.hypot(dx, dy) / 100) * 0.48 : 0
+          ctx.rect(px + dx * push, py + dy * push, size, size)
         }
         ctx.fill()
       }
@@ -52,7 +58,7 @@ export default function HeroParticles({ heroRef }) {
       }
 
       particles = colors.map(() => [])
-      const count = Math.min(4400, Math.round(width * height / 125))
+      const count = Math.min(3600, Math.round(width * height / 125))
       const radiusX = Math.min(width * 0.49, 640)
       const radiusY = height * 0.55
 
@@ -68,12 +74,26 @@ export default function HeroParticles({ heroRef }) {
       draw()
     }
 
-    function queueDraw() {
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
+    function tick(now) {
+      if (now - previous >= 38) {
+        elapsed += Math.min(50, now - previous)
+        previous = now
         draw()
-      })
+      }
+      frame = requestAnimationFrame(tick)
+    }
+
+    function syncMotion() {
+      cancelAnimationFrame(frame)
+      frame = 0
+      if (preference.matches) {
+        elapsed = 0
+        pointer.active = false
+        draw()
+      } else if (visible && !document.hidden) {
+        previous = performance.now()
+        frame = requestAnimationFrame(tick)
+      }
     }
 
     function move(event) {
@@ -82,25 +102,32 @@ export default function HeroParticles({ heroRef }) {
       pointer.x = event.clientX - box.left
       pointer.y = event.clientY - box.top
       pointer.active = true
-      queueDraw()
     }
 
-    function reset() {
+    function leave() {
       pointer.active = false
-      queueDraw()
     }
 
     const observer = new ResizeObserver(resize)
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      syncMotion()
+    })
+    resize()
     observer.observe(canvas)
+    intersection.observe(hero)
     hero.addEventListener('pointermove', move, { passive: true })
-    hero.addEventListener('pointerleave', reset)
-    preference.addEventListener('change', reset)
+    hero.addEventListener('pointerleave', leave)
+    preference.addEventListener('change', syncMotion)
+    document.addEventListener('visibilitychange', syncMotion)
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
+      intersection.disconnect()
       hero.removeEventListener('pointermove', move)
-      hero.removeEventListener('pointerleave', reset)
-      preference.removeEventListener('change', reset)
+      hero.removeEventListener('pointerleave', leave)
+      preference.removeEventListener('change', syncMotion)
+      document.removeEventListener('visibilitychange', syncMotion)
     }
   }, [heroRef])
 

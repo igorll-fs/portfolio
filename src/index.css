@@ -378,6 +378,20 @@ h1, h2, h3, h4, h5, h6 {
   .hero__venom { visibility: hidden; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero__name {
+    animation: hero-title-glow 5s ease-in-out infinite alternate;
+  }
+
+  @keyframes hero-title-glow {
+    from { border-color: rgb(158 174 206 / 12%); }
+    to {
+      border-color: rgb(158 174 206 / 38%);
+      box-shadow: 0 0 24px rgb(110 136 187 / 16%);
+    }
+  }
+}
+
 .hero__desc {
   font-size: clamp(1rem, 2vw, 1.2rem);
   color: var(--color-text-mid);
@@ -1115,23 +1129,18 @@ h1, h2, h3, h4, h5, h6 {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #17131c;
+  background: none;
   color: #f9d782;
-  border: 1px solid rgb(232 185 49 / 36%);
+  border: 0;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   z-index: 150;
-  box-shadow: 0 4px 24px rgb(232 185 49 / 24%);
-  transition: box-shadow 0.25s;
 }
 
-.chat-fab:hover {
-  box-shadow: 0 6px 28px rgb(232 185 49 / 40%);
+.chat-fab__close {
+  position: relative;
 }
-
-.chat-fab > div { position: relative; }
 
 .chat-fab:focus-visible {
   outline: 2px solid var(--color-accent);

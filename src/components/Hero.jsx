@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import HeroVenom from './HeroVenom'
-import HeroParticles from './HeroParticles'
 import { useLanguage } from '../i18n/context'
 
 const fadeUp = {
@@ -21,8 +20,6 @@ export default function Hero() {
 
   return (
     <section ref={heroRef} className="hero">
-      <HeroParticles heroRef={heroRef} />
-
       <HeroVenom heroRef={heroRef} titleRef={titleRef} />
 
       <div className="hero__content">

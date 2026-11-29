@@ -21,25 +21,6 @@ export default function About() {
 
   return (
     <section id="sobre" className="section-pad bg-section" ref={ref}>
-      <div
-        className="bg-section__image"
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1920&q=80')",
-          opacity: 0.1,
-        }}
-      />
-      <div
-        className="bg-section__gradient"
-        style={{
-          background: 'linear-gradient(180deg, rgba(5,5,8,0.93) 0%, rgba(5,5,8,0.83) 50%, rgba(5,5,8,0.95) 100%)',
-        }}
-      />
-      <div className="bg-section__orbs">
-        <div className="orb orb--gold" style={{ width: 400, height: 400, top: '10%', right: '-5%' }} />
-        <div className="orb orb--cyan" style={{ width: 350, height: 350, bottom: '10%', left: '-5%' }} />
-      </div>
-      <div className="bg-section__noise" />
-
       <div className="max-content">
         <div className="divider" style={{ marginBottom: 'clamp(3rem, 6vw, 5rem)' }} />
 

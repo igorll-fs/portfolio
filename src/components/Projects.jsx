@@ -36,26 +36,6 @@ export default function Projects() {
 
   return (
     <section id="projetos" className="section-pad bg-section" ref={ref}>
-      <div
-        className="bg-section__image"
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80')",
-          opacity: 0.1,
-        }}
-      />
-      <div
-        className="bg-section__gradient"
-        style={{
-          background: 'linear-gradient(180deg, rgba(5,5,8,0.93) 0%, rgba(5,5,8,0.82) 50%, rgba(5,5,8,0.95) 100%)',
-        }}
-      />
-      <div className="bg-section__orbs">
-        <div className="orb orb--cyan" style={{ width: 400, height: 400, top: '20%', left: '-5%' }} />
-        <div className="orb orb--rose" style={{ width: 350, height: 350, bottom: '10%', right: '-5%' }} />
-        <div className="orb orb--gold" style={{ width: 250, height: 250, top: '50%', right: '30%' }} />
-      </div>
-      <div className="bg-section__noise" />
-
       <div className="max-content">
         <div className="divider" style={{ marginBottom: 'clamp(3rem, 6vw, 5rem)' }} />
 

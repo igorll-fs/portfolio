@@ -485,7 +485,7 @@ export default function ChatWidget() {
             <div className="chat-header">
               <div className="chat-header__info">
                 <div className="chat-header__avatar">
-                  <Sparkles size={18} style={{ color: '#0a0a0c' }} />
+                  <PlasmaRing />
                 </div>
                 <div>
                   <div className="chat-header__name">{t.chat.headerName}</div>
@@ -494,7 +494,7 @@ export default function ChatWidget() {
               </div>
               <div className="chat-header__right">
                 <span className="chat-header__counter">{msgCount}/{MAX_MESSAGES}</span>
-                <button className="chat-header__close" onClick={() => setIsOpen(false)}>
+                <button type="button" aria-label={t.chat.closeBtn} className="chat-header__close" onClick={() => setIsOpen(false)}>
                   <X size={18} />
                 </button>
               </div>

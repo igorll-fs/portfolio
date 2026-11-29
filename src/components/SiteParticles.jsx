@@ -21,19 +21,28 @@ export default function SiteParticles({ siteRef }) {
     let elapsed = 0
 
     function draw() {
+      const moving = elapsed > 0
+      const sinX = Math.sin(elapsed * 0.0012)
+      const cosX = Math.cos(elapsed * 0.0012)
+      const sinY = Math.sin(elapsed * 0.0015)
+      const cosY = Math.cos(elapsed * 0.0015)
       ctx.clearRect(0, 0, width, height)
       for (const [index, group] of particles.entries()) {
         ctx.fillStyle = colors[index]
         ctx.beginPath()
-        for (const { x, y, size } of group) {
-          const driftX = elapsed ? Math.sin(elapsed * 0.0012 + y / 95 + index) * 19 : 0
-          const driftY = elapsed ? Math.sin(elapsed * 0.0015 + x / 120 + index) * 12 : 0
-          const px = x + driftX
-          const py = y + driftY
-          const dx = px - pointer.x
-          const dy = py - pointer.y
-          const push = pointer.active ? Math.max(0, 1 - Math.hypot(dx, dy) / 100) * 0.48 : 0
-          ctx.rect(px + dx * push, py + dy * push, size, size)
+        for (const particle of group) {
+          const px = moving ? particle.x + sinX * particle.cosX + cosX * particle.sinX : particle.x
+          const py = moving ? particle.y + sinY * particle.cosY + cosY * particle.sinY : particle.y
+          let push = 0
+          let dx = 0
+          let dy = 0
+          if (pointer.active) {
+            dx = px - pointer.x
+            dy = py - pointer.y
+            const distanceSquared = dx * dx + dy * dy
+            if (distanceSquared < 10000) push = (1 - Math.sqrt(distanceSquared) / 100) * 0.48
+          }
+          ctx.rect(px + dx * push, py + dy * push, particle.size, particle.size)
         }
         ctx.fill()
       }
@@ -44,10 +53,14 @@ export default function SiteParticles({ siteRef }) {
       height = canvas.clientHeight
       if (!width || !height) return
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
-      ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
+      // The dust is decorative. Bound its backing store independently of the viewport.
+      const pixelBudget = width < 600 ? 180000 : 520000
+      const scale = Math.min(window.devicePixelRatio || 1, Math.sqrt(pixelBudget / (width * height)))
+      const pixelWidth = Math.max(1, Math.round(width * scale))
+      const pixelHeight = Math.max(1, Math.round(height * scale))
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight
+      ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0)
 
       // A stable seed prevents flicker while the viewport changes.
       let seed = 20
@@ -57,7 +70,7 @@ export default function SiteParticles({ siteRef }) {
       }
 
       particles = colors.map(() => [])
-      const count = Math.min(3600, Math.round(width * height / 125))
+      const count = Math.min(width < 600 ? 1400 : 2700, Math.round(width * height / 125))
       const radiusX = Math.min(width * 0.49, 640)
       const radiusY = height * 0.55
 
@@ -68,7 +81,13 @@ export default function SiteParticles({ siteRef }) {
         const y = height * 0.63 + Math.sin(angle) * radius * radiusY
         const size = 0.45 + random() ** 2 * 1.05
         const color = Math.floor(random() * colors.length)
-        particles[color].push({ x, y, size })
+        const phaseX = y / 95 + color
+        const phaseY = x / 120 + color
+        particles[color].push({
+          x, y, size,
+          sinX: 19 * Math.sin(phaseX), cosX: 19 * Math.cos(phaseX),
+          sinY: 12 * Math.sin(phaseY), cosY: 12 * Math.cos(phaseY),
+        })
       }
       draw()
     }
@@ -97,9 +116,8 @@ export default function SiteParticles({ siteRef }) {
 
     function move(event) {
       if (preference.matches || event.pointerType === 'touch') return
-      const box = canvas.getBoundingClientRect()
-      pointer.x = event.clientX - box.left
-      pointer.y = event.clientY - box.top
+      pointer.x = event.clientX
+      pointer.y = event.clientY
       pointer.active = true
     }
 

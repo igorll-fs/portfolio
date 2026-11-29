@@ -1,139 +1,95 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
+
+const interactive = 'a, button, .btn, .service-card, .tech-item, .contact-card'
 
 export default function MouseFollower() {
-  const [pos, setPos] = useState({ x: -100, y: -100 })
-  const [trail, setTrail] = useState({ x: -100, y: -100 })
-  const [clicking, setClicking] = useState(false)
-  const [hovering, setHovering] = useState(false)
-  const rafRef = useRef(null)
-  const trailRef = useRef({ x: -100, y: -100 })
+  const followerRef = useRef(null)
+  const glowRef = useRef(null)
+  const trailRef = useRef(null)
+  const dotRef = useRef(null)
 
   useEffect(() => {
-    const onMove = (e) => {
-      setPos({ x: e.clientX, y: e.clientY })
+    const follower = followerRef.current
+    const glow = glowRef.current
+    const trail = trailRef.current
+    const dot = dotRef.current
+    const root = document.documentElement
+    const preference = window.matchMedia('(min-width: 769px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)')
+    let x = 0
+    let y = 0
+    let trailX = 0
+    let trailY = 0
+    let visible = false
+    let frame = 0
+
+    function draw() {
+      frame = 0
+      const position = `${x}px ${y}px`
+      glow.style.translate = position
+      dot.style.translate = position
+      trailX += (x - trailX) * 0.15
+      trailY += (y - trailY) * 0.15
+      const moving = Math.abs(x - trailX) + Math.abs(y - trailY) > 0.25
+      trail.style.translate = moving ? `${trailX}px ${trailY}px` : position
+      if (moving) frame = requestAnimationFrame(draw)
     }
 
-    const onDown = () => setClicking(true)
-    const onUp = () => setClicking(false)
-
-    const onOver = (e) => {
-      const target = e.target
-      if (
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON' ||
-        target.closest('a') ||
-        target.closest('button') ||
-        target.classList.contains('btn') ||
-        target.classList.contains('service-card') ||
-        target.classList.contains('tech-item') ||
-        target.classList.contains('contact-card')
-      ) {
-        setHovering(true)
+    function move(event) {
+      if (!preference.matches || event.pointerType !== 'mouse') return
+      x = event.clientX
+      y = event.clientY
+      if (!visible) {
+        trailX = x
+        trailY = y
+        visible = true
+        root.classList.add('custom-cursor-active')
+        follower.hidden = false
       }
+      follower.classList.toggle('mouse-follower--hover', Boolean(event.target.closest?.(interactive)))
+      if (!frame) frame = requestAnimationFrame(draw)
     }
 
-    const onOut = (e) => {
-      const target = e.target
-      if (
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON' ||
-        target.closest('a') ||
-        target.closest('button') ||
-        target.classList.contains('btn') ||
-        target.classList.contains('service-card') ||
-        target.classList.contains('tech-item') ||
-        target.classList.contains('contact-card')
-      ) {
-        setHovering(false)
-      }
+    function press() {
+      if (visible) follower.classList.add('mouse-follower--pressed')
     }
 
-    // Smooth trail animation
-    const animate = () => {
-      trailRef.current.x += (pos.x - trailRef.current.x) * 0.15
-      trailRef.current.y += (pos.y - trailRef.current.y) * 0.15
-      setTrail({ x: trailRef.current.x, y: trailRef.current.y })
-      rafRef.current = requestAnimationFrame(animate)
+    function release() {
+      follower.classList.remove('mouse-follower--pressed')
     }
-    rafRef.current = requestAnimationFrame(animate)
 
-    window.addEventListener('mousemove', onMove, { passive: true })
-    window.addEventListener('mousedown', onDown)
-    window.addEventListener('mouseup', onUp)
-    document.addEventListener('mouseover', onOver, { passive: true })
-    document.addEventListener('mouseout', onOut, { passive: true })
+    function hide() {
+      cancelAnimationFrame(frame)
+      frame = 0
+      visible = false
+      follower.hidden = true
+      release()
+      root.classList.remove('custom-cursor-active')
+    }
 
+    document.addEventListener('pointermove', move, { passive: true })
+    document.addEventListener('pointerdown', press, { passive: true })
+    window.addEventListener('pointerup', release)
+    window.addEventListener('pointercancel', release)
+    root.addEventListener('pointerleave', hide)
+    window.addEventListener('blur', hide)
+    preference.addEventListener('change', hide)
     return () => {
-      window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('mousedown', onDown)
-      window.removeEventListener('mouseup', onUp)
-      document.removeEventListener('mouseover', onOver)
-      document.removeEventListener('mouseout', onOut)
-      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      hide()
+      document.removeEventListener('pointermove', move)
+      document.removeEventListener('pointerdown', press)
+      window.removeEventListener('pointerup', release)
+      window.removeEventListener('pointercancel', release)
+      root.removeEventListener('pointerleave', hide)
+      window.removeEventListener('blur', hide)
+      preference.removeEventListener('change', hide)
     }
-  }, [pos.x, pos.y])
+  }, [])
 
   return (
-    <>
-      {/* Spotlight glow that follows cursor */}
-      <div
-        style={{
-          position: 'fixed',
-          left: pos.x - 200,
-          top: pos.y - 200,
-          width: 400,
-          height: 400,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(232, 185, 49, 0.08) 0%, transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 9998,
-          transition: clicking ? 'transform 0.1s' : 'none',
-          transform: clicking ? 'scale(0.9)' : 'scale(1)',
-          mixBlendMode: 'screen',
-        }}
-      />
-
-      {/* Trailing dot */}
-      <div
-        style={{
-          position: 'fixed',
-          left: trail.x - 12,
-          top: trail.y - 12,
-          width: 24,
-          height: 24,
-          borderRadius: '50%',
-          border: '1.5px solid rgba(232, 185, 49, 0.4)',
-          pointerEvents: 'none',
-          zIndex: 9999,
-          transition: hovering ? 'transform 0.2s, border-color 0.2s' : 'transform 0.2s',
-          transform: hovering ? 'scale(2)' : clicking ? 'scale(0.8)' : 'scale(1)',
-          borderColor: hovering ? 'rgba(232, 185, 49, 0.7)' : 'rgba(232, 185, 49, 0.4)',
-        }}
-      />
-
-      {/* Center dot */}
-      <div
-        style={{
-          position: 'fixed',
-          left: pos.x - 3,
-          top: pos.y - 3,
-          width: 6,
-          height: 6,
-          borderRadius: '50%',
-          background: '#e8b931',
-          pointerEvents: 'none',
-          zIndex: 10000,
-          opacity: hovering ? 0 : 1,
-          transition: 'opacity 0.15s',
-        }}
-      />
-
-      {/* Hide default cursor on desktop */}
-      <style>{`
-        @media (min-width: 769px) {
-          * { cursor: none !important; }
-        }
-      `}</style>
-    </>
+    <div ref={followerRef} className="mouse-follower" aria-hidden="true" hidden>
+      <div ref={glowRef} className="mouse-follower__glow" />
+      <div ref={trailRef} className="mouse-follower__trail" />
+      <div ref={dotRef} className="mouse-follower__dot" />
+    </div>
   )
 }

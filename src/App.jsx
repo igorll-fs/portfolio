@@ -1,4 +1,5 @@
 import Hero from './components/Hero'
+import SiteParticles from './components/SiteParticles'
 import Services from './components/Services'
 import Projects from './components/Projects'
 import TechStack from './components/TechStack'
@@ -12,11 +13,12 @@ import ScrollProgress from './components/ScrollProgress'
 import Security from './components/Security'
 import ChatWidget from './components/ChatWidget'
 import { trackPageView } from './analytics'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import AnalyticsDashboard from './components/AnalyticsDashboard'
 import { LanguageProvider } from './i18n/context'
 
 export default function App() {
+  const siteRef = useRef(null);
   const [showStats, setShowStats] = useState(false);
 
   useEffect(() => {
@@ -35,7 +37,8 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div>
+      <div ref={siteRef} className="site-shell">
+        <SiteParticles siteRef={siteRef} />
         <Security />
         <MouseFollower />
         <Navbar />

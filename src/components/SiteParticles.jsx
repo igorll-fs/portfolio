@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
 
 // The diffuse particle field is based on the background in Originkit's Hero 20.
-export default function HeroParticles({ heroRef }) {
+export default function SiteParticles({ siteRef }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
-    const hero = heroRef.current
+    const site = siteRef.current
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
     if (!ctx) return
@@ -19,7 +19,6 @@ export default function HeroParticles({ heroRef }) {
     let frame = 0
     let previous = 0
     let elapsed = 0
-    let visible = false
 
     function draw() {
       ctx.clearRect(0, 0, width, height)
@@ -90,7 +89,7 @@ export default function HeroParticles({ heroRef }) {
         elapsed = 0
         pointer.active = false
         draw()
-      } else if (visible && !document.hidden) {
+      } else if (!document.hidden) {
         previous = performance.now()
         frame = requestAnimationFrame(tick)
       }
@@ -109,27 +108,22 @@ export default function HeroParticles({ heroRef }) {
     }
 
     const observer = new ResizeObserver(resize)
-    const intersection = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      syncMotion()
-    })
     resize()
     observer.observe(canvas)
-    intersection.observe(hero)
-    hero.addEventListener('pointermove', move, { passive: true })
-    hero.addEventListener('pointerleave', leave)
+    syncMotion()
+    site.addEventListener('pointermove', move, { passive: true })
+    site.addEventListener('pointerleave', leave)
     preference.addEventListener('change', syncMotion)
     document.addEventListener('visibilitychange', syncMotion)
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
-      intersection.disconnect()
-      hero.removeEventListener('pointermove', move)
-      hero.removeEventListener('pointerleave', leave)
+      site.removeEventListener('pointermove', move)
+      site.removeEventListener('pointerleave', leave)
       preference.removeEventListener('change', syncMotion)
       document.removeEventListener('visibilitychange', syncMotion)
     }
-  }, [heroRef])
+  }, [siteRef])
 
-  return <canvas ref={canvasRef} className="hero__particles" aria-hidden="true" />
+  return <canvas ref={canvasRef} className="site-particles" aria-hidden="true" />
 }

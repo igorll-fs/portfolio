@@ -37,26 +37,6 @@ export default function Contact() {
 
   return (
     <section id="contato" className="section-pad bg-section" ref={ref}>
-      <div
-        className="bg-section__image"
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80')",
-          opacity: 0.08,
-        }}
-      />
-      <div
-        className="bg-section__gradient"
-        style={{
-          background: 'linear-gradient(180deg, rgba(5,5,8,0.94) 0%, rgba(5,5,8,0.85) 50%, rgba(5,5,8,0.95) 100%)',
-        }}
-      />
-      <div className="bg-section__orbs">
-        <div className="orb orb--rose" style={{ width: 350, height: 350, top: '10%', left: '10%' }} />
-        <div className="orb orb--gold" style={{ width: 300, height: 300, bottom: '10%', right: '10%' }} />
-        <div className="orb orb--violet" style={{ width: 250, height: 250, top: '50%', left: '50%' }} />
-      </div>
-      <div className="bg-section__noise" />
-
       <div className="max-content">
         <div className="divider" style={{ marginBottom: 'clamp(3rem, 6vw, 5rem)' }} />
 

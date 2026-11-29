@@ -35,24 +35,6 @@ export default function Services() {
   return (
     <>
       <section id="servicos" className="section-pad bg-section" ref={ref}>
-        <div
-          className="bg-section__image"
-          style={{
-            backgroundImage: "url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80')",
-          }}
-        />
-        <div
-          className="bg-section__gradient"
-          style={{
-            background: 'linear-gradient(180deg, rgba(5,5,8,0.92) 0%, rgba(5,5,8,0.8) 50%, rgba(5,5,8,0.95) 100%)',
-          }}
-        />
-        <div className="bg-section__orbs">
-          <div className="orb orb--gold" style={{ width: 400, height: 400, top: '-10%', right: '10%' }} />
-          <div className="orb orb--violet" style={{ width: 350, height: 350, bottom: '-10%', left: '5%' }} />
-        </div>
-        <div className="bg-section__noise" />
-
         <div className="max-content">
           <div className="divider" style={{ marginBottom: 'clamp(3rem, 6vw, 5rem)' }} />
 

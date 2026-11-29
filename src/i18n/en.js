@@ -357,6 +357,7 @@ const en = {
     limitReached: 'Limit reached',
     inviteText: '👋 Need help? Click here to ask about our services!',
     inviteBtn: 'Chat now',
+    closeBtn: 'Close chat',
     quickQuestions: [
       'I want a professional website',
       'How can a chatbot help with customer support?',

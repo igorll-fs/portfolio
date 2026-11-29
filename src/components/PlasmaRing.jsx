@@ -5,9 +5,9 @@ import './PlasmaRing.css'
 const TAU = Math.PI * 2
 const SIZE = 56
 const CENTER = SIZE / 2
-const RADIUS = 23
+const RADIUS = 22.5
 const COLORS = ['252, 218, 139', '230, 164, 73', '146, 114, 255']
-const OPACITIES = [0.13, 0.25, 0.48, 0.8]
+const OPACITIES = [0.18, 0.34, 0.59, 0.92]
 
 function spherePoint(latitude, longitude) {
   return [
@@ -51,7 +51,7 @@ export default function PlasmaRing() {
     let direction = 0
 
     function draw() {
-      const yaw = elapsed * 0.00045
+      const yaw = elapsed * 0.00125
       const cos = Math.cos(yaw)
       const sin = Math.sin(yaw)
       const aimX = Math.cos(direction)
@@ -68,7 +68,7 @@ export default function PlasmaRing() {
           const rotatedZ = z * cos - x * sin
           const screenY = -0.94 * y + 0.34 * rotatedZ
           const depth = 0.34 * y + 0.94 * rotatedZ
-          const wave = 1.1 * Math.sin(13 * x + 9 * y + elapsed * 0.004) * Math.cos(8 * z - elapsed * 0.002)
+          const wave = 2.5 * Math.sin(13 * x + 9 * y + elapsed * 0.005) * Math.cos(8 * z - elapsed * 0.003)
           const bulge = hover * 2.4 * Math.pow(Math.max(0, rotatedX * aimX + screenY * aimY), 6)
           const radius = RADIUS + wave + bulge
           const px = CENTER + rotatedX * radius
@@ -102,7 +102,7 @@ export default function PlasmaRing() {
         hover += (target - hover) * 0.25
         draw()
       }
-      if (target || hover > 0.02) frame = requestAnimationFrame(tick)
+      frame = requestAnimationFrame(tick)
     }
 
     function start() {
@@ -130,9 +130,10 @@ export default function PlasmaRing() {
       target = 0
       hover = 0
       draw()
+      start()
     }
 
-    draw()
+    reset()
     button.addEventListener('pointerenter', aim)
     button.addEventListener('pointermove', aim)
     button.addEventListener('pointerleave', leave)

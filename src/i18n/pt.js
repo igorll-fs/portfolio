@@ -357,6 +357,7 @@ const pt = {
     limitReached: 'Limite atingido',
     inviteText: '👋 Precisa de ajuda? Clique aqui e tire suas dúvidas sobre nossos serviços!',
     inviteBtn: 'Conversar agora',
+    closeBtn: 'Fechar chat',
     quickQuestions: [
       'Quero um site profissional',
       'Como um chatbot ajuda no atendimento?',

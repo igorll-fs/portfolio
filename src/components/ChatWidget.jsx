@@ -1,3 +1,4 @@
+import PlasmaRing from './PlasmaRing'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Send, Bot, AlertCircle, MessageCircle, Mail, Sparkles } from 'lucide-react'
@@ -464,31 +465,10 @@ export default function ChatWidget() {
       <motion.button
         className="chat-fab"
         onClick={() => setIsOpen(!isOpen)}
-        initial={{ scale: 0 }}
-        animate={{
-          scale: 1,
-          boxShadow: isOpen
-            ? '0 8px 30px rgba(232, 185, 49, 0.4)'
-            : [
-                '0 8px 30px rgba(232, 185, 49, 0.4)',
-                '0 12px 50px rgba(232, 185, 49, 0.7)',
-                '0 8px 30px rgba(232, 185, 49, 0.4)',
-              ],
-        }}
-        transition={{
-          scale: { delay: 1, type: 'spring', stiffness: 200 },
-          boxShadow: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
-        }}
         aria-label={t.chat.inviteBtn}
+        aria-expanded={isOpen}
       >
-        {!isOpen && (
-          <motion.div
-            className="chat-fab__pulse"
-            animate={{ scale: [1, 1.8], opacity: [0.6, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
-          />
-        )}
-
+        <PlasmaRing />
         <AnimatePresence mode="wait">
           {isOpen ? (
             <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>
@@ -496,7 +476,7 @@ export default function ChatWidget() {
             </motion.div>
           ) : (
             <motion.div key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} style={{ position: 'relative' }}>
-              <Sparkles size={28} style={{ color: '#0a0a0c' }} />
+              <Sparkles size={24} />
             </motion.div>
           )}
         </AnimatePresence>

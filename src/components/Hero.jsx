@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import HeroVenom from './HeroVenom'
+import HeroParticles from './HeroParticles'
 import { useLanguage } from '../i18n/context'
 
 const fadeUp = {
@@ -20,17 +21,8 @@ export default function Hero() {
 
   return (
     <section ref={heroRef} className="hero">
-      <div className="hero__bg-image" />
-      <div className="hero__gradient" />
+      <HeroParticles heroRef={heroRef} />
 
-      <div className="hero__orbs">
-        <div className="orb orb--gold" style={{ width: 500, height: 500, top: '5%', right: '-5%' }} />
-        <div className="orb orb--violet" style={{ width: 400, height: 400, bottom: '5%', left: '-5%' }} />
-        <div className="orb orb--cyan" style={{ width: 300, height: 300, top: '40%', left: '30%' }} />
-      </div>
-
-      <div className="hero__grid" />
-      <div className="hero__noise" />
       <HeroVenom heroRef={heroRef} titleRef={titleRef} />
 
       <div className="hero__content">

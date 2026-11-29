@@ -8,13 +8,19 @@ const CENTER = SIZE / 2
 const RADIUS = 22.5
 const COLORS = ['252, 218, 139', '230, 164, 73', '146, 114, 255']
 const OPACITIES = [0.18, 0.34, 0.59, 0.92]
+const strokes = COLORS.map(color => OPACITIES.map(opacity => `rgba(${color}, ${opacity})`))
 
 function spherePoint(latitude, longitude) {
-  return [
-    Math.cos(latitude) * Math.cos(longitude),
-    Math.sin(latitude),
-    Math.cos(latitude) * Math.sin(longitude),
-  ]
+  const x = Math.cos(latitude) * Math.cos(longitude)
+  const y = Math.sin(latitude)
+  const z = Math.cos(latitude) * Math.sin(longitude)
+  const phaseA = 13 * x + 9 * y
+  const phaseB = 8 * z
+  return {
+    x, y, z,
+    sinA: Math.sin(phaseA), cosA: Math.cos(phaseA),
+    sinB: Math.sin(phaseB), cosB: Math.cos(phaseB),
+  }
 }
 
 const curves = [
@@ -54,6 +60,10 @@ export default function PlasmaRing() {
       const yaw = elapsed * 0.00125
       const cos = Math.cos(yaw)
       const sin = Math.sin(yaw)
+      const sinA = Math.sin(elapsed * 0.005)
+      const cosA = Math.cos(elapsed * 0.005)
+      const sinB = Math.sin(elapsed * 0.003)
+      const cosB = Math.cos(elapsed * 0.003)
       const aimX = Math.cos(direction)
       const aimY = Math.sin(direction)
       ctx.clearRect(0, 0, SIZE, SIZE)
@@ -63,13 +73,14 @@ export default function PlasmaRing() {
         let lastX = CENTER
         let lastY = CENTER
         for (let step = 0; step < curve.length; step++) {
-          const [x, y, z] = curve[step]
+          const vertex = curve[step]
+          const { x, y, z } = vertex
           const rotatedX = x * cos + z * sin
           const rotatedZ = z * cos - x * sin
           const screenY = -0.94 * y + 0.34 * rotatedZ
           const depth = 0.34 * y + 0.94 * rotatedZ
-          const wave = 2.5 * Math.sin(13 * x + 9 * y + elapsed * 0.005) * Math.cos(8 * z - elapsed * 0.003)
-          const bulge = hover * 2.4 * Math.pow(Math.max(0, rotatedX * aimX + screenY * aimY), 6)
+          const wave = 2.5 * (vertex.sinA * cosA + vertex.cosA * sinA) * (vertex.cosB * cosB + vertex.sinB * sinB)
+          const bulge = hover ? hover * 2.4 * Math.max(0, rotatedX * aimX + screenY * aimY) ** 6 : 0
           const radius = RADIUS + wave + bulge
           const px = CENTER + rotatedX * radius
           const py = CENTER + screenY * radius
@@ -87,7 +98,7 @@ export default function PlasmaRing() {
       }
 
       paths.forEach((bands, color) => bands.forEach((path, band) => {
-        ctx.strokeStyle = `rgba(${COLORS[color]}, ${OPACITIES[band]})`
+        ctx.strokeStyle = strokes[color][band]
         ctx.stroke(path)
       }))
     }
@@ -100,6 +111,7 @@ export default function PlasmaRing() {
         previous = now
         elapsed += Math.min(delta, 48)
         hover += (target - hover) * 0.25
+        if (!target && hover < 0.001) hover = 0
         draw()
       }
       frame = requestAnimationFrame(tick)

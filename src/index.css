@@ -292,6 +292,15 @@ h1, h2, h3, h4, h5, h6 {
   isolation: isolate;
 }
 
+.site-shell::before {
+  content: '';
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 72%, #211b27 0%, #100e16 50%, #08080b 83%);
+}
+
 .site-particles {
   position: fixed;
   z-index: -1;
@@ -299,7 +308,6 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 72%, #211b27 0%, #100e16 50%, #08080b 83%);
 }
 
 .hero__content {
@@ -1671,3 +1679,54 @@ h1, h2, h3, h4, h5, h6 {
   .btn { width: 100%; justify-content: center; }
   .project__actions { padding-inline-end: 3.5rem; }
 }
+
+@media (min-width: 769px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .custom-cursor-active,
+  .custom-cursor-active * { cursor: none !important; }
+}
+
+.mouse-follower > div {
+  position: fixed;
+  inset: 0 auto auto 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.mouse-follower__glow {
+  width: 400px;
+  height: 400px;
+  z-index: 9998;
+  background: radial-gradient(circle, rgb(232 185 49 / 8%), transparent 70%);
+}
+
+.mouse-follower__trail {
+  width: 24px;
+  height: 24px;
+  z-index: 9999;
+  border: 1.5px solid rgb(232 185 49 / 40%);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.mouse-follower__dot {
+  width: 6px;
+  height: 6px;
+  z-index: 10000;
+  background: #e8b931;
+  transition: opacity 0.15s;
+}
+
+.mouse-follower--pressed .mouse-follower__glow {
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.mouse-follower--pressed .mouse-follower__trail {
+  transform: translate(-50%, -50%) scale(0.8);
+}
+
+.mouse-follower--hover .mouse-follower__trail {
+  transform: translate(-50%, -50%) scale(2);
+  border-color: rgb(232 185 49 / 70%);
+}
+
+.mouse-follower--hover .mouse-follower__dot { opacity: 0; }

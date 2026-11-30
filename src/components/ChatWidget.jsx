@@ -282,7 +282,9 @@ async function getAIResponse(input, lang) {
 
 export default function ChatWidget() {
   const { t, lang } = useLanguage()
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(() =>
+    new URLSearchParams(window.location.search).get('chat') === 'barberblinders'
+  )
   const [messages, setMessages] = useState([
     { role: 'bot', text: t.chat.welcome, follow: null },
   ])
@@ -347,7 +349,9 @@ export default function ChatWidget() {
   }, [])
 
   useEffect(() => { scrollToBottom() }, [messages, scrollToBottom])
-  useEffect(() => { if (isOpen && inputRef.current) inputRef.current.focus() }, [isOpen])
+  useEffect(() => {
+    if (isOpen && !window.matchMedia('(pointer: coarse)').matches) inputRef.current?.focus()
+  }, [isOpen])
 
   // Mobile keyboard: adjust chat window when virtual keyboard opens/closes
   useEffect(() => {

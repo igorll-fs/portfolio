@@ -22,7 +22,7 @@ const pt = {
     label: 'Serviços',
     title: 'O que eu faço',
     subtitle: 'Clique em cada serviço para ver como funciona e como impulsiona seu negócio.',
-    askAI: 'Quer saber mais? Pergunte à IA',
+    askAI: 'Tire dúvidas no chat',
     saibaMais: 'Saiba mais',
     items: [
       {
@@ -350,28 +350,27 @@ const pt = {
 
   // ChatWidget UI
   chat: {
-    headerName: 'Assistente dev-works',
-    headerStatus: 'Online',
-    welcome: 'Olá! Sou o assistente da dev-works. Posso te ajudar a entender como nossos serviços se encaixam no seu projeto. O que você gostaria de saber?',
+    headerName: 'Assistente Dev Works',
+    headerStatus: 'Respostas automáticas',
+    welcome: 'Olá! Quer conhecer os serviços da Dev Works, ver projetos ou falar com o Igor?',
     placeholder: 'Digite sua pergunta...',
+    send: 'Enviar pergunta',
     limitReached: 'Limite atingido',
-    inviteText: '👋 Precisa de ajuda? Clique aqui e tire suas dúvidas sobre nossos serviços!',
-    inviteBtn: 'Conversar agora',
+    inviteText: 'Conheça os serviços, veja projetos ou encontre o contato do Igor.',
+    inviteBtn: 'Abrir chat',
     closeBtn: 'Fechar chat',
     quickQuestions: [
-      'Quero um site profissional',
-      'Como um chatbot ajuda no atendimento?',
-      'Como funciona a automação?',
+      'Quero um site',
+      'Quero automatizar uma tarefa',
+      'Ver projetos',
       'Falar com o Igor',
     ],
-    limitMsg: 'Você atingiu o limite de mensagens. Para continuar a conversa, me chama no Instagram @igor_works ou pelo email igorlsdev30@gmail.com',
-    offTopic: 'Sou focado em ajudar com nossos serviços. Pergunte sobre sites profissionais, automação, chatbots, dashboards, SaaS ou aplicativos!',
+    limitMsg: 'Você chegou ao limite de mensagens do chat. Se quiser continuar, fale com o Igor por um dos canais abaixo.',
     warningLeft: 'Restam {n} mensagens',
-    contactLabel: 'Quer que eu envie uma mensagem para o Igor?',
-    contactInstagram: 'Instagram DM',
-    contactEmail: 'Enviar Email',
-    openingInstagram: 'Abrindo Instagram do Igor... @igor_works',
-    openingEmail: 'Abrindo seu email para entrar em contato...',
+    contactLabel: 'Escolha como falar com o Igor:',
+    contactInstagram: 'Instagram',
+    contactEmail: 'Enviar e-mail',
+    contactSubject: 'Contato pelo portfólio Dev Works',
   },
 }
 

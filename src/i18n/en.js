@@ -22,7 +22,7 @@ const en = {
     label: 'Services',
     title: 'What I do',
     subtitle: 'Click each service to see how it works and how it drives your business.',
-    askAI: 'Want to know more? Ask the AI',
+    askAI: 'Ask in the chat',
     saibaMais: 'Learn more',
     items: [
       {
@@ -350,28 +350,27 @@ const en = {
 
   // ChatWidget UI
   chat: {
-    headerName: 'dev-works Assistant',
-    headerStatus: 'Online',
-    welcome: 'Hi! I\'m the dev-works assistant. I can help you by explaining how our services can support your project. What would you like to know?',
+    headerName: 'Dev Works Assistant',
+    headerStatus: 'Automated replies',
+    welcome: 'Hi! Want to explore Dev Works services, see projects or talk to Igor?',
     placeholder: 'Type your question...',
+    send: 'Send question',
     limitReached: 'Limit reached',
-    inviteText: '👋 Need help? Click here to ask about our services!',
-    inviteBtn: 'Chat now',
+    inviteText: 'Explore our services, see projects or find out how to contact Igor.',
+    inviteBtn: 'Open chat',
     closeBtn: 'Close chat',
     quickQuestions: [
-      'I want a professional website',
-      'How can a chatbot help with customer support?',
-      'How does automation work?',
+      'I want a website',
+      'I want to automate a task',
+      'View projects',
       'Talk to Igor',
     ],
-    limitMsg: 'You\'ve reached the message limit. To continue the conversation, reach me on Instagram @igor_works or by email igorlsdev30@gmail.com',
-    offTopic: 'I\'m focused on helping with our services. Ask about professional websites, automation, chatbots, dashboards, SaaS or apps!',
+    limitMsg: 'You’ve reached the message limit. To continue, contact Igor using one of the options below.',
     warningLeft: '{n} messages remaining',
-    contactLabel: 'Want me to send a message to Igor?',
-    contactInstagram: 'Instagram DM',
-    contactEmail: 'Send Email',
-    openingInstagram: 'Opening Igor\'s Instagram... @igor_works',
-    openingEmail: 'Opening your email to get in touch...',
+    contactLabel: 'Choose how to contact Igor:',
+    contactInstagram: 'Instagram',
+    contactEmail: 'Send email',
+    contactSubject: 'Dev Works portfolio inquiry',
   },
 }
 

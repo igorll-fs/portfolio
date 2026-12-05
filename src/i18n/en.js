@@ -80,7 +80,7 @@ const en = {
   stack: {
     label: 'Stack',
     title: 'Technologies',
-    subtitle: 'Click each one for the AI to explain how it can transform your business.',
+    subtitle: 'Select a technology to see how it could help your project in the chat.',
     items: [
       { label: 'React', desc: 'Modern and responsive interface' },
       { label: 'Node.js', desc: 'Fast and scalable backend' },

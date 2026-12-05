@@ -80,7 +80,7 @@ const pt = {
   stack: {
     label: 'Stack',
     title: 'Tecnologias',
-    subtitle: 'Clique em cada uma para a IA explicar como ela pode transformar seu negócio.',
+    subtitle: 'Clique em uma tecnologia para ver no chat como ela pode ajudar no seu projeto.',
     items: [
       { label: 'React', desc: 'Interface moderna e responsiva' },
       { label: 'Node.js', desc: 'Backend rápido e escalável' },

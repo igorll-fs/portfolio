@@ -10,7 +10,7 @@ const en = {
 
   // Hero
   hero: {
-    role: 'Full-Stack Developer & Automation',
+    role: 'AI-powered software development',
     desc: 'Websites, automation and systems that actually work. From concept to production, no fluff.',
     oquefaco: 'What I Do',
     meusProjetos: 'My Projects',

@@ -10,7 +10,7 @@ const pt = {
 
   // Hero
   hero: {
-    role: 'Full-Stack Developer & Automação',
+    role: 'Desenvolvimento de software com inteligência artificial',
     desc: 'Sites, automação e sistemas que funcionam de verdade. Do conceito à produção, sem enrolação.',
     oquefaco: 'O que faço',
     meusProjetos: 'Meus Projetos',
